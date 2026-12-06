@@ -1,0 +1,274 @@
+/* ============================================================
+   ikat.css — Ikat Project Page
+   Ima P S · NID AP
+   Load after style.css. Change the colours in :root to retune.
+   ============================================================ */
+
+:root {
+    --teal:       #246a5c;   /* deep teal green */
+    --sand:       #e9ddc1;   /* sand beige */
+    --terracotta: #b44a2a;   /* burnt terracotta */
+    --deep:       #1e2a4a;   /* hero overlay tint */
+    --ink:        #1a1820;
+    --mid:        #7d7a85;
+    --border:     #ececf0;
+}
+
+body { color: var(--ink); font-weight: 300; overflow-x: hidden; }
+img  { display: block; }
+
+
+/* ── 1. HERO ── */
+.project-hero {
+    position: relative;
+    height: 100vh;
+    overflow: hidden;
+    background: var(--deep);
+}
+
+.hero-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transform: scale(1.05);
+    animation: settle 9s ease forwards;
+}
+
+.hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(30,42,74,.85) 0%, rgba(30,42,74,.1) 55%);
+}
+
+.hero-content {
+    position: absolute;
+    left: 0; right: 0; bottom: 0;
+    padding: 4rem 10%;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 3rem;
+}
+
+.hero-text { opacity: 0; transform: translateY(20px); animation: rise 1.2s ease .4s forwards; }
+
+.hero-eyebrow { font-size: .75rem; letter-spacing: .08em; color: var(--sand); margin-bottom: 1rem; }
+
+.hero-title {
+    font-family: 'Abril Fatface', 'Didot', serif;   /* retro serif */
+    font-weight: 400;
+    font-size: clamp(3.5rem, 9vw, 9rem);
+    line-height: .92;
+    letter-spacing: -.03em;
+    color: #fff;
+}
+
+.hero-brief {
+    margin-top: 1.5rem;
+    max-width: 460px;
+    font-size: .85rem;
+    line-height: 1.8;
+    color: rgba(255,255,255,.75);
+    border-left: 2px solid var(--sand);
+    padding-left: 1.2rem;
+}
+
+.hero-right {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: .4rem;
+    flex-shrink: 0;
+    opacity: 0;
+    animation: rise 1.2s ease .8s forwards;
+}
+
+.hero-meta-item { font-size: .75rem; letter-spacing: .06em; color: rgba(255,255,255,.7); }
+
+
+/* ── SHARED ── */
+.section { padding: 90px 10%; border-bottom: 1px solid var(--border); }
+
+.section-label { display: block; font-size: 1.25rem; color: var(--mid); margin-bottom: 1.5rem; }
+
+.section-title {
+    font-size: clamp(2rem, 3.2vw, 3.2rem);
+    line-height: 1.12;
+    letter-spacing: -.02em;
+    margin-bottom: 2rem;
+}
+
+.body-text { font-size: .95rem; line-height: 1.9; color: var(--mid); max-width: 560px; }
+.body-text p { font-size: inherit; }
+.body-text p + p { margin-top: 1.2rem; }
+
+.caption { font-size: .75rem; color: var(--mid); margin-top: .8rem; }
+
+
+/* ── 2. INTRO (centred, lots of white space) ── */
+.intro { padding: 150px 10%; text-align: center; border-bottom: 1px solid var(--border); }
+.intro .section-title { margin-bottom: 1.5rem; }
+.intro .body-text { max-width: 700px; margin: 0 auto; text-wrap: balance; }
+
+
+/* ── IMAGES ── */
+.g-item { position: relative; overflow: hidden; background: #f3f2f6; }
+
+.g-item img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    transition: transform .8s cubic-bezier(.16,1,.3,1);
+}
+.g-item:hover img { transform: scale(1.04); }
+
+/* boards and screenshots: show the whole image, no crop, no zoom */
+.g-item.fit img { height: auto; object-fit: initial; }
+.g-item.fit:hover img { transform: none; }
+
+/* shown when an image file is missing */
+.g-item.missing { min-height: 240px; }
+.g-item.missing img { display: none; }
+.g-item.missing::after {
+    content: attr(data-name);
+    position: absolute; inset: 0;
+    display: flex; align-items: center; justify-content: center;
+    border: 1px dashed #cfcdd6;
+    font-size: .75rem; color: var(--mid);
+}
+
+
+/* ── 3. THEME: mood board | note | photo + colours, all one height ── */
+.theme-row {
+    --theme-h: 280px;   /* height of the mood board, photo and colours: change this one number */
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-areas: "board text side";
+    gap: 2.5rem;
+    align-items: center;
+}
+
+.theme-board { grid-area: board; }
+.theme-text  { grid-area: text; }
+.theme-side  { grid-area: side; display: flex; gap: 1rem; height: var(--theme-h); }
+
+.theme-text .section-title { font-size: clamp(1.8rem, 2.6vw, 2.6rem); margin-bottom: 1rem; }
+
+.theme-img { background: none; }
+.g-item.fit.theme-img img { height: var(--theme-h); width: auto; max-width: 100%; }
+.theme-img.missing { width: 280px; height: var(--theme-h); min-height: 0; }
+
+.swatch-stack { display: grid; grid-template-rows: repeat(3, 1fr); gap: .6rem; width: 170px; height: var(--theme-h); }
+.swatch-stack span { display: flex; align-items: flex-end; padding: .7rem; font-size: .7rem; line-height: 1.3; color: rgba(255,255,255,.9); }
+.swatch-stack span.light { color: var(--ink); }
+
+/* narrower screens: note goes on top, mood board and photo + colours below */
+@media (max-width: 1200px) {
+    .theme-row { grid-template-columns: auto 1fr; grid-template-areas: "text text" "board side"; row-gap: 2rem; }
+    .theme-side { justify-self: end; }
+}
+
+
+/* ── 5. PATTERNS AND DESIGNS (text left, image right) ── */
+.split { display: grid; grid-template-columns: 1fr 1.8fr; gap: 5rem; align-items: center; }
+.split + .split { margin-top: 5rem; }
+.split .section-title { margin-bottom: 1.2rem; }
+
+/* square design and coordinate tiles (1:1) */
+.square-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: .6rem; }
+.square-grid .g-item { aspect-ratio: 1 / 1; }
+.square-grid .g-item.missing { min-height: 0; }
+.square-grid.two { grid-template-columns: repeat(2, 1fr); }   /* the 2 selected designs, larger */
+
+/* selected design: square image left, text right */
+.split.split-selected { grid-template-columns: minmax(0, 480px) 1fr; gap: 5rem; margin-top: 0; }
+.split-selected .g-item { aspect-ratio: 1 / 1; }
+
+/* compositions: heading and text on top, then 2 selected big on the left + 8 small on the right */
+.comp-head { margin-bottom: 3rem; }
+.comp-row  { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; align-items: start; }   /* equal halves; gap matches the tile gap */
+.comp-big  { order: -1; }   /* the 2 selected go on the left */
+.comp-row > * { min-width: 0; }
+
+
+/* ── 6. PROCESS ── */
+.process-steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5rem; margin: 1rem 0 3rem; }
+
+.step { border-top: 3px solid var(--terracotta); padding-top: 1.2rem; }
+.step:nth-child(2) { border-color: var(--sand); }
+.step:nth-child(3) { border-color: var(--teal); }
+
+.step-num { font-family: 'Playfair Display', serif; font-size: 2rem; line-height: 1; }
+.step h3  { font-size: 1.15rem; margin: .8rem 0 .5rem; }
+.step p   { font-size: .88rem; line-height: 1.8; color: var(--mid); }
+
+.process-photos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5rem; }   /* 3 x 3 */
+.process-photos .g-item { aspect-ratio: 1 / 1; }
+
+
+/* ── 7. FINISHED SAMPLE ── */
+.gallery-first { display: grid; grid-template-columns: 1.2fr 1fr; gap: 4rem; margin-bottom: 1rem; align-items: start; }
+.gallery-first .g-item { aspect-ratio: 4/5; }
+
+.gallery-row  { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-bottom: 1rem; }
+.gallery-row .g-item { aspect-ratio: 3/4; }
+
+.gallery-wide .g-item { aspect-ratio: 16/8; }
+
+.specs-column h3 { font-size: 1.8rem; line-height: 1.15; margin-bottom: 1.5rem; }
+
+.spec-item { padding: 1rem 0; border-top: 1px solid var(--border); display: flex; justify-content: space-between; gap: 1rem; }
+.spec-label { font-size: .8rem; color: var(--mid); }
+.spec-value { font-family: 'Playfair Display', serif; font-size: 1rem; text-align: right; }
+.spec-placeholder { font-family: 'Inter', sans-serif; font-size: .75rem; color: #b5b2bd; }
+
+
+/* ── CREDITS ── */
+.credits-grid { display: flex; flex-wrap: wrap; gap: 4rem; margin-top: 1.5rem; }
+.credit-role { font-size: .75rem; color: var(--mid); margin-bottom: .3rem; }
+.credit-name { font-family: 'Playfair Display', serif; font-size: 1rem; }
+
+
+/* ── PAGINATION ── */
+.project-pagination { padding: 60px 10%; justify-content: space-between; align-items: center; }
+
+.back-to-work { font-size: .75rem; color: var(--mid); border-bottom: 1px solid var(--border); padding-bottom: 3px; }
+.back-to-work:hover { color: var(--ink); border-color: var(--ink); }
+
+.next-project-link { text-align: right; }
+.next-project-link span { display: block; font-size: .75rem; color: var(--mid); margin-bottom: .4rem; }
+.next-project-link h3 { font-size: 1.6rem; }
+.next-project-link:hover h3 { color: var(--terracotta); }
+
+
+/* ── MOTION ── */
+@keyframes rise   { to { opacity: 1; transform: translateY(0); } }
+@keyframes settle { to { transform: scale(1); } }
+
+@media (prefers-reduced-motion: reduce) {
+    .hero-img, .hero-text, .hero-right { animation: none; opacity: 1; transform: none; }
+    .g-item img { transition: none; }
+}
+
+
+/* ── RESPONSIVE ── */
+@media (max-width: 900px) {
+    .section { padding: 60px 5%; }
+    .intro { padding: 90px 5%; }
+    .hero-content { padding: 2.5rem 5%; flex-direction: column; align-items: flex-start; gap: 1.5rem; }
+    .hero-right { align-items: flex-start; }
+    .split, .split.split-selected, .gallery-first { grid-template-columns: 1fr; gap: 2rem; }
+    .square-grid { grid-template-columns: repeat(2, 1fr); }
+    .comp-row { grid-template-columns: 1fr; gap: 1.5rem; }
+    .comp-big { order: -1; }
+    .comp-small { grid-template-columns: repeat(4, 1fr); }
+    .theme-row { grid-template-columns: 1fr; grid-template-areas: "text" "board" "side"; }
+    .theme-side { height: auto; justify-self: stretch; }
+    .theme-side .theme-img { flex: 1; }
+    .g-item.fit.theme-img img { height: auto; width: 100%; }
+    .swatch-stack { width: 110px; height: auto; }
+    .swatch-stack span { min-height: 70px; }
+    .process-steps { grid-template-columns: 1fr; gap: 2rem; }
+    .process-photos { grid-template-columns: repeat(3, 1fr); gap: .4rem; }
+    .gallery-row { grid-template-columns: 1fr 1fr; }
+    .project-pagination { flex-direction: column; align-items: flex-start; gap: 1.5rem; padding: 40px 5%; }
+}
